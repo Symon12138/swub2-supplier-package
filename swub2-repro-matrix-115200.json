@@ -1,0 +1,159 @@
+﻿{
+    "RunId":  "repro-matrix-115200",
+    "Started":  "2026-11-18T10:43:32.2118254+08:00",
+    "Baseline":  {
+                     "UkeyPresent":  true,
+                     "UkeyStarted":  true,
+                     "UkeyProblem":  0,
+                     "UkeyPid":  "0084",
+                     "FaultPresent":  false,
+                     "FaultProblem":  0,
+                     "CtrlPresent":  true
+                 },
+    "VariantC":  [
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C1"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C2"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C3"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C4"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C5"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C6"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C7"
+                     },
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "\nCURRENT: DATA\r\nDEFAULT: DATA\r\nPOD: OFF\r\n",
+                         "Bytes":  41,
+                         "CloseError":  "",
+                         "Error":  "",
+                         "Step":  "C8"
+                     }
+                 ],
+    "VariantA":  [
+                     {
+                         "Mode":  "singleSession",
+                         "Command":  "OFF",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "OFF mode\r\n",
+                         "Bytes":  10,
+                         "CloseError":  "",
+                         "Error":  ""
+                     },
+                     {
+                         "Mode":  "singleSession",
+                         "Command":  "DATA",
+                         "Open":  true,
+                         "WriteOk":  true,
+                         "Reply":  "DATA mode\r\n",
+                         "Bytes":  11,
+                         "CloseError":  "",
+                         "Error":  ""
+                     },
+                     {
+                         "Mode":  "singleSession",
+                         "Command":  "STATUS",
+                         "Open":  true,
+                         "WriteOk":  false,
+                         "Reply":  "",
+                         "Bytes":  0,
+                         "CloseError":  "",
+                         "Error":  "Exception calling \"Write\" with \"3\" argument(s): \"The port is closed.\""
+                     }
+                 ],
+    "VariantB":  [
+                     {
+                         "Mode":  "oneshot",
+                         "Command":  "STATUS",
+                         "Open":  false,
+                         "WriteOk":  false,
+                         "Reply":  "",
+                         "Bytes":  0,
+                         "CloseError":  "",
+                         "Error":  "Exception calling \"Open\" with \"0\" argument(s): \"The port \u0027COM3\u0027 does not exist.\"",
+                         "Step":  "B"
+                     }
+                 ],
+    "BreakPoint":  "B-STATUS",
+    "Final":  {
+                  "UkeyPresent":  false,
+                  "UkeyStarted":  false,
+                  "UkeyProblem":  0,
+                  "UkeyPid":  "",
+                  "FaultPresent":  false,
+                  "FaultProblem":  0,
+                  "CtrlPresent":  true
+              },
+    "Notes":  ""
+}

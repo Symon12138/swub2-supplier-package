@@ -1,0 +1,49 @@
+{
+  "source": "swub2-phase-l-off-only-115200.json",
+  "config": {
+    "port": "COM3",
+    "baud": 115200,
+    "format": "8N1",
+    "dtr": true,
+    "rts": true,
+    "terminator": "LF"
+  },
+  "baseline": {
+    "normalPresent": true,
+    "normalStarted": true,
+    "normalProblem": 0,
+    "controlPresent": true,
+    "interfacePresent": true
+  },
+  "off": {
+    "reply": "OFF mode",
+    "writeOk": true,
+    "closeError": "",
+    "observationSeconds": 50
+  },
+  "offObservation": {
+    "normalReturned": false,
+    "firstReturnMs": null,
+    "controlPresent": true
+  },
+  "dataRestore": {
+    "reply": "DATA mode",
+    "writeOk": true,
+    "closeError": "A device attached to the system is not functioning"
+  },
+  "statusAfterData": {
+    "open": false,
+    "writeOk": false,
+    "error": "A device attached to the system is not functioning",
+    "reply": ""
+  },
+  "final": {
+    "normalPresent": false,
+    "normalProblem": 43,
+    "faultPresent": true,
+    "controlPresent": true,
+    "interfacePresent": true
+  },
+  "judgement": "OFF-only did not self-recover within 50s. DATA was locally written and acknowledged, but the handle close failed; subsequent STATUS open failed and PnP showed the descriptor-failure node. This is strong action/reply-versus-enumeration failure evidence, not a unique firmware root-cause proof.",
+  "next": "Physical SWUB2 input reconnect required; no more serial commands in this state."
+}

@@ -1,0 +1,21 @@
+﻿{
+    "RunId":  "data-transition-timing",
+    "Started":  "2026-11-18T10:44:41.7187635+08:00",
+    "Rounds":  3,
+    "Results":  [
+                    {
+                        "Round":  1,
+                        "PreCom":  true,
+                        "PreUkey":  true,
+                        "Reply":  "",
+                        "ComDown":  false,
+                        "ComBackSec":  null,
+                        "UkeyBackSec":  null,
+                        "UkeyEnd":  "fault43",
+                        "FaultAtEnd":  true,
+                        "Verdict":  "FAIL-Problem43",
+                        "Error":  ""
+                    }
+                ],
+    "Notes":  ""
+}

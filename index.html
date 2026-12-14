@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWUB2 测试包 — 下载</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#171a1f;--ink2:#4b5563;--ink3:#8b94a3;--line:#e4e7ec;--accent:#2563eb;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:44px 22px 90px}
+h1{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0 0 6px;font-size:14.5px}
+.meta{color:var(--ink3);font-size:13px;margin:0 0 30px}
+h2{font-size:15px;margin:34px 0 12px;color:var(--ink2);font-weight:600;letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.info{flex:1;min-width:0}
+.name{font-family:var(--mono);font-size:13.5px;font-weight:600;word-break:break-all}
+.desc{font-size:12.5px;color:var(--ink3);margin-top:3px}
+.size{font-size:12px;color:var(--ink3);font-family:var(--mono);white-space:nowrap}
+a.btn{display:inline-block;padding:7px 16px;border-radius:7px;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+a.btn:hover{background:#1d4ed8}
+a.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+a.btn.ghost:hover{background:#f3f5f8;color:var(--ink)}
+.note{border-left:3px solid var(--accent);background:#eff5ff;border-radius:0 8px 8px 0;padding:13px 17px;margin:18px 0;font-size:13.8px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:#f79009;background:#fffaeb}
+code{font-family:var(--mono);font-size:12.6px;background:#eef1f5;padding:1px 5px;border-radius:4px}
+pre{background:#16181d;color:#d8dde6;border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:12.6px;line-height:1.7;overflow-x:auto;border:1px solid #242832}
+pre .c{color:#7d8798}
+ol{padding-left:20px;color:var(--ink2);font-size:14px}
+ol li{margin:5px 0}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+footer p{margin:4px 0}
+@media(max-width:600px){.wrap{padding:28px 16px 60px}.row{flex-wrap:wrap}.size{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>SWUB2 测试包</h1>
+  <p class="sub">Farjar SWUB2AALS 样机的问题复现材料，供供应商自行验证</p>
+  <p class="meta">设备 <code>VID_231E</code> / <code>PID_0520</code> &nbsp;·&nbsp; 固件 SWUB2AALS|20260921 &nbsp;·&nbsp; 2026-12-14</p>
+
+  <div class="note">
+    <b>请先看第一个文件。</b>它包含：为什么你们可能复现不出来（6 项排查清单）、
+    可直接粘贴给 AI 的完整提示词、我方的实测证据、判定标准、以及我们需要的回答。
+  </div>
+
+  <h2>核心材料</h2>
+  <div class="card">
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-供应商AI测试包.md</div>
+        <div class="desc">提示词 + 证据 + 判定标准 + 交付要求（先读这个）</div>
+      </div>
+      <div class="size">12.6 KB</div>
+      <a class="btn" href="swub2-supplier-ai-test-package.md" download>下载</a>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-supplier-probe.ps1</div>
+        <div class="desc">自包含探测脚本，Windows PowerShell 直接运行，无需管理员</div>
+      </div>
+      <div class="size">16.7 KB</div>
+      <a class="btn" href="swub2-supplier-probe.ps1" download>下载</a>
+    </div>
+  </div>
+
+  <h2>怎么跑脚本</h2>
+  <p class="sub">下载后放到任意目录，在该目录打开 PowerShell：</p>
+<pre><span class="c"># 跑全部场景（A: TRIGGER 可靠性  B: 单条 DATA 的破坏性）</span>
+powershell -ExecutionPolicy Bypass -File .\swub2-supplier-probe.ps1
+
+<span class="c"># 只跑其中一个场景</span>
+powershell -ExecutionPolicy Bypass -File .\swub2-supplier-probe.ps1 -Scenario A
+powershell -ExecutionPolicy Bypass -File .\swub2-supplier-probe.ps1 -Scenario B
+
+<span class="c"># 串口没被自动识别时手动指定</span>
+powershell -ExecutionPolicy Bypass -File .\swub2-supplier-probe.ps1 -ComPort COM5</pre>
+
+  <div class="note warn">
+    <b>脚本会在每个场景开始前提示你拔插通断器，然后按回车。</b>
+    这是必须的——从脏状态开始测，结果不可解释。
+  </div>
+
+  <p class="sub">运行结束会生成 <code>swub2-probe-result.json</code>，请连同控制台文本一起回传。</p>
+
+  <h2>我方实测原始数据</h2>
+  <p class="sub">以下是我们这台样机的记录，供对照。</p>
+  <div class="card">
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-repro-matrix-115200.json</div>
+        <div class="desc">对照组：只发 STATUS 连 8 次 → 8/8 正常（41 字节回包）；DATA 之后下一条命令报 The port is closed</div>
+      </div>
+      <a class="btn ghost" href="swub2-repro-matrix-115200.json" download>下载</a>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-data-transition-timing.json</div>
+        <div class="desc">DATA 之后下游从 VID_287F 变成 VID_0000&amp;PID_0002，Problem 43</div>
+      </div>
+      <a class="btn ghost" href="swub2-data-transition-timing.json" download>下载</a>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-phase-l-off-only-115200-summary.json</div>
+        <div class="desc">OFF 对照：下游 50 秒不自行恢复；随后 DATA 回 DATA mode 但控制口不可用</div>
+      </div>
+      <a class="btn ghost" href="swub2-phase-l-off-only-115200-summary.json" download>下载</a>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-recover-from-problem43.json</div>
+        <div class="desc">Problem 43 状态的设备属性与恢复过程</div>
+      </div>
+      <a class="btn ghost" href="swub2-recover-from-problem43.json" download>下载</a>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">swub2-trigger-99-115200-full-20261117.json</div>
+        <div class="desc">TRIGGER 99：回包声明 99 秒，实际约 0.84 秒离线、34.76 秒恢复（只有 1 个样本）</div>
+      </div>
+      <a class="btn ghost" href="swub2-trigger-99-115200-full-20261117.json" download>下载</a>
+    </div>
+  </div>
+
+  <h2>关键参数（不要改动）</h2>
+  <div class="card">
+    <div class="row"><div class="info"><div class="name">115200 / 8-N-1 / 无流控 / DTR+RTS 置位</div><div class="desc">串口参数</div></div></div>
+    <div class="row"><div class="info"><div class="name">命令结尾 = LF (\n, 0x0A)</div><div class="desc">不是 CRLF —— 这是最容易出错的一项</div></div></div>
+    <div class="row"><div class="info"><div class="name">观测必须查 PnP 设备节点</div><div class="desc">只看串口回包测不出下游损坏</div></div></div>
+  </div>
+
+  <footer>
+    <p>页面为临时分享用，关闭服务后链接失效。</p>
+    <p>问题随时反馈，我们保留全部原始日志以便对照。</p>
+  </footer>
+
+</div>
+</body>
+</html>
